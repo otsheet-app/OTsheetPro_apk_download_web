@@ -1,7 +1,7 @@
 /* ============ এখানে শুধু এই অংশটুকু এডিট করুন ============ */
 const CONFIG = {
-  githubOwner: "YOUR_GITHUB_USERNAME",     // আপনার GitHub ইউজারনেম
-  githubRepo: "YOUR_REPOSITORY_NAME",      // রিপোজিটরির নাম (যেখানে Release আছে)
+  githubOwner: "otsheet-app",     // আপনার GitHub ইউজারনেম
+  githubRepo: "OTsheetPro_apk_download_web",      // রিপোজিটরির নাম (যেখানে Release আছে)
   apkExtension: ".apk",
   refreshMinutes: 5,                       // কত মিনিট পর পর সংখ্যা আপডেট হবে
   minAndroid: "",                          // যেমন: "Android 8.0 বা তার উপরে" (খালি রাখলে সাধারণ বাক্য দেখাবে)
