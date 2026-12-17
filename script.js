@@ -65,32 +65,19 @@ function setMsg(text, type) {
   document.querySelectorAll(".dl-msg").forEach((p) => { p.textContent = text; p.className = "dl-msg " + (type || ""); });
 }
 
-async function startDownload(btn) {
-  if (CONFIG.githubOwner.startsWith("YOUR_")) {
-    setMsg("script.js ফাইলে CONFIG-এ আপনার GitHub ইউজারনেম ও রিপোজিটরির নাম দিন।", "err");
-    return;
-  }
-  btn.setAttribute("aria-busy", "true");
-  setMsg("সর্বশেষ ভার্সন খোঁজা হচ্ছে…");
-  try {
-    const found = latestApk(await getReleases());
-    if (!found) throw new Error("no_apk");
-    setMsg(`ডাউনলোড শুরু হচ্ছে (${found.release.tag_name})…`, "ok");
+function startDownload(btn) {
+
+    const apkUrl = "https://github.com/otsheet-app/OTsheetPro_apk_download_web/releases/latest/download/OTsheetPro.apk";
+
+    setMsg("APK ডাউনলোড শুরু হচ্ছে...", "ok");
+
     const a = document.createElement("a");
-    a.href = found.asset.browser_download_url;
-    a.download = found.asset.name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(loadStats, 4000);
-  } catch (e) {
-    const map = {
-      no_apk: "এখনো কোনো প্রকাশিত Release-এ APK ফাইল পাওয়া যায়নি।",
-      repo_not_found: "রিপোজিটরি পাওয়া যায়নি। CONFIG ঠিক আছে কি না দেখুন (রিপোজিটরি Public হতে হবে)।",
-      rate_limit: "GitHub-এর অনুরোধ সীমা শেষ। কিছুক্ষণ পর আবার চেষ্টা করুন।"
-    };
-    setMsg(map[e.message] || "ইন্টারনেট সংযোগ বা সার্ভারে সমস্যা হয়েছে। আবার চেষ্টা করুন।", "err");
-  } finally {
-    btn.removeAttribute("aria-busy");
-  }
+    a.href = apkUrl;
+
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+
 }
 
 document.querySelectorAll(".js-download").forEach((b) =>
