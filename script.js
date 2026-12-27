@@ -117,7 +117,7 @@ if ("IntersectionObserver" in window) {
 /* Footer links, FAQ, year */
 $("#year").textContent = new Date().getFullYear();
 $("#lnkRepo").href = REPO_URL;
-$("#lnkPrivacy").href = CONFIG.privacyUrl || REPO_URL;
+$("#lnkPrivacy").href = "privacy-policy.html";
 $("#lnkContact").href = CONFIG.contactUrl || "#developer";
 
 /* Developer section */
