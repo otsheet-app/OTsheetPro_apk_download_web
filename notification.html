@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#F8FAFC">
+  <title>OTsheet Pro - ঘোষণা ও নোটিশ</title>
+  <link rel="stylesheet" href="notification.css">
+</head>
+<body>
+<div class="app-container">
+  
+
+  
+
+  <section class="welcome-card">
+    <div class="welcome-icon">👋</div>
+    <div class="welcome-content">
+      <h3>নতুন যাত্রার শুরু!</h3>
+      <p>OTsheet Pro ব্যবহার করার জন্য আপনাকে আন্তরিক ধন্যবাদ। আপনার প্রতিদিনের পরিশ্রমের হিসাব সংরক্ষণে আমরা পাশে আছি।</p>
+    </div>
+  </section>
+
+  <section class="category-section">
+    <div class="section-heading">
+      <div><h3>ঘোষণা ও নোটিশ</h3><p>আপনার জন্য গুরুত্বপূর্ণ তথ্য</p></div>
+      <span class="notice-count" id="noticeCount">০ টি</span>
+    </div>
+    <div class="category-list">
+      <button class="category-btn active" data-category="all">সব নোটিশ</button>
+      <button class="category-btn" data-category="important">📢 গুরুত্বপূর্ণ</button>
+      <button class="category-btn" data-category="update">🔄 আপডেট</button>
+      <button class="category-btn" data-category="greeting">🎉 শুভেচ্ছা</button>
+      <button class="category-btn" data-category="offer">🎁 অফার</button>
+    </div>
+  </section>
+
+  <section class="notice-section">
+    <div id="noticeStatus" class="notice-status">নোটিশ লোড হচ্ছে...</div>
+    <div id="noticeList" class="notice-list"></div>
+    <div id="emptyMessage" class="empty-message" hidden>
+      <div>📭</div><h3>কোনো নোটিশ পাওয়া যায়নি</h3><p>এই ক্যাটাগরিতে আপাতত কোনো ঘোষণা নেই।</p>
+    </div>
+  </section>
+
+  <section class="bottom-banner">
+    <div class="bottom-icon">💙</div>
+    <div><h3>আপনার পরিশ্রম, আমাদের অনুপ্রেরণা</h3><p>প্রতিটি ওভারটাইমের হিসাব থাকুক সঠিক ও সুন্দরভাবে।</p></div>
+  </section>
+  <footer class="footer">
+    <div class="footer-logo">OTsheet <span>Pro</span></div>
+    <p>কষ্টের টাকার নির্ভুল হিসাব</p><div class="footer-divider"></div>
+    <p class="copyright">© <span id="year"></span> OTsheet Pro. All rights reserved.</p>
+  </footer>
+</div>
+
+<div class="modal" id="noticeModal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <button class="modal-close" id="closeModal" aria-label="বন্ধ করুন">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<script type="module" src="notification.js"></script>
+</body>
+</html>
